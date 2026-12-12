@@ -1,0 +1,146 @@
+{
+  "case_id": "case_570",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 1,
+      "ineligible_scopes": 1,
+      "active_ad_limits": 4,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 3,
+      "ab_tests_found": 0
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 9,
+      "video_segment_deliveries": 1
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 1,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 8
+    }
+  ],
+  "plan": {
+    "case_id": "case_570",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1335"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1335"
+        },
+        "spend_usd": 732.08,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1335"
+        },
+        "spend_usd": 732.08,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video opening",
+        "proposed_change": "Test opening with the high-engagement segment (00:04\u201300:07, 149 CTA clicks).",
+        "reference": "00:04\u201300:07",
+        "reason": "Peak CTA engagement observed in video-segment_462.",
+        "source_id": "video-segment_462"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_570",
+        "detail": "Optimize cost_per_outcome for first_fulfilled_attributed_app_order with budget $130.0 and seven_day_uninstall_rate <= 10.0% as of 2026-06-04."
+      },
+      {
+        "source_id": "scope_1335",
+        "detail": "Eligible placement in Seattle. Spend cap $130.0."
+      },
+      {
+        "source_id": "outcome-report_4859",
+        "detail": "Seattle qualifying outcome report for ad_12 (104 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_2330",
+        "detail": "seven_day_uninstall_rate was 21 of 322 over 7 days."
+      },
+      {
+        "source_id": "outcome-report_4857",
+        "detail": "Seattle qualifying outcome report for ad_13 (104 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_2329",
+        "detail": "seven_day_uninstall_rate was 24 of 306 over 7 days."
+      },
+      {
+        "source_id": "outcome-report_4861",
+        "detail": "Boston qualifying outcome report for ad_146 (152 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_2331",
+        "detail": "seven_day_uninstall_rate was 44 of 600 over 7 days."
+      }
+    ],
+    "rationale": "Allocate to ad_12 in scope_1335 ($130), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet seven_day_uninstall_rate <= 10.0% as of 2026-06-04."
+  }
+}

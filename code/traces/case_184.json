@@ -1,0 +1,158 @@
+{
+  "case_id": "case_184",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 1,
+      "ineligible_scopes": 1,
+      "active_ad_limits": 0,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 3,
+      "ab_tests_found": 1
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 8,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 1,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 8
+    }
+  ],
+  "plan": {
+    "case_id": "case_184",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "spend_usd": 734.34,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 17.36,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "spend_usd": 734.34,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_184",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Renault control in Greater London. The caption opens with \u201cCould the Kangoo E-Tech electric work for your ne"
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, a"
+        ],
+        "finding": "arm_01 (ad_75): primary=10.2, secondary=16.67%, meets_limit=True; arm_02 (ad_169): primary=4.71, secondary=17.36%, meets_limit=True",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_184",
+        "detail": "Optimize cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive with budget $155.0 and dealer_no_show_rate <= 18.0% as of 2026-04-25."
+      },
+      {
+        "source_id": "scope_196",
+        "detail": "Eligible placement in Greater London. Spend cap $155.0."
+      },
+      {
+        "source_id": "outcome-report_1314",
+        "detail": "Greater London qualifying outcome report for ad_169 (156 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_722",
+        "detail": "dealer_no_show_rate was 105 of 605 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_1312",
+        "detail": "Greater London qualifying outcome report for ad_75 (72 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_721",
+        "detail": "dealer_no_show_rate was 80 of 480 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_1316",
+        "detail": "West Midlands qualifying outcome report for ad_76 (186 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_723",
+        "detail": "dealer_no_show_rate was 121 of 704 over 3 days."
+      }
+    ],
+    "rationale": "Allocate to ad_169 in scope_196 ($155), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet dealer_no_show_rate <= 18.0% as of 2026-04-25."
+  }
+}

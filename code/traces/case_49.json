@@ -1,0 +1,149 @@
+{
+  "case_id": "case_49",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 2,
+      "ineligible_scopes": 2,
+      "active_ad_limits": 0,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 4,
+      "ab_tests_found": 0
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 6,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 2,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 11
+    }
+  ],
+  "plan": {
+    "case_id": "case_49",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_666"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_668"
+        },
+        "spend_usd": 382.88,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 6.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_666"
+        },
+        "spend_usd": 382.88,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_49",
+        "detail": "Optimize cost_per_outcome for verified_eligible_in_store_purchase with budget $150.0 and invalid_campaign_code_rate <= 10.0% as of 2026-05-22."
+      },
+      {
+        "source_id": "scope_666",
+        "detail": "Eligible placement in Parbhani. Spend cap $150.0."
+      },
+      {
+        "source_id": "scope_668",
+        "detail": "Eligible placement in Nashik. Spend cap $150.0."
+      },
+      {
+        "source_id": "outcome-report_2815",
+        "detail": "Nashik qualifying outcome report for ad_71 (44 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1406",
+        "detail": "invalid_campaign_code_rate was 20 of 296 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_2817",
+        "detail": "Nashik qualifying outcome report for ad_71 (56 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1407",
+        "detail": "invalid_campaign_code_rate was 48 of 612 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_2811",
+        "detail": "Parbhani qualifying outcome report for ad_72 (64 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1404",
+        "detail": "invalid_campaign_code_rate was 24 of 316 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_2813",
+        "detail": "Parbhani qualifying outcome report for ad_72 (32 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1405",
+        "detail": "invalid_campaign_code_rate was 28 of 344 over 3 days."
+      }
+    ],
+    "rationale": "Allocate to ad_72 in scope_666 ($150), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet invalid_campaign_code_rate <= 10.0% as of 2026-05-22."
+  }
+}

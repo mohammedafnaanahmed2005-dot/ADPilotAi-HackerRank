@@ -1,0 +1,146 @@
+{
+  "case_id": "case_36",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 1,
+      "ineligible_scopes": 0,
+      "active_ad_limits": 0,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {
+          "ad_09": 22.0
+        },
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 2,
+      "ab_tests_found": 0
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 7,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 1,
+      "rejected": 1,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": true,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 2
+    }
+  ],
+  "plan": {
+    "case_id": "case_36",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "spend_usd": 1340.64,
+        "qualifying_outcomes": 280,
+        "primary": {
+          "name": "net_value",
+          "value": 4819.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "spend_usd": 1340.64,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "element": "ad_copy",
+        "proposed_change": "Maintain ad_09 for the final $125 allocation block as it has a confirmed positive net value and meets all secondary limits.",
+        "reference": "delivery_2372",
+        "reason": "ad_11 has an unavailable primary metric, making ad_09 the only eligible passing candidate.",
+        "source_id": "scope_1379"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "comp_01",
+        "arms": [
+          "ad_09",
+          "ad_11"
+        ],
+        "varied": [
+          "ad_variant_id"
+        ],
+        "held_fixed": [
+          "scope_id",
+          "budget_usd"
+        ],
+        "finding": "ad_09 is eligible with confirmed net value, whereas ad_11 is rejected due to an unavailable primary metric.",
+        "decision_rule": "Maximize contribution from retained eligible units while preserving service limits.",
+        "estimated_cost_usd": 125.0,
+        "available_for_test_usd": 125.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2372",
+        "detail": "ad_09 achieved 280 qualifying outcomes and met secondary limits with a late gift fulfillment rate of 3.61%."
+      },
+      {
+        "source_id": "delivery_2373",
+        "detail": "ad_11 was rejected due to an unavailable primary net value metric."
+      }
+    ],
+    "rationale": "We allocate the final $125 block to ad_09 because it is the only eligible passing candidate with a confirmed net value and safe late gift fulfillment rate. ad_11 is excluded from selection due to having an unavailable primary metric. Therefore, ad_09 leads the final block securely within the budget."
+  }
+}

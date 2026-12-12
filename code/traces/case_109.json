@@ -1,0 +1,137 @@
+{
+  "case_id": "case_109",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 1,
+      "ineligible_scopes": 1,
+      "active_ad_limits": 1,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 3,
+      "ab_tests_found": 0
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 7,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 1,
+      "rejected": 2,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 68.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 8
+    }
+  ],
+  "plan": {
+    "case_id": "case_109",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "allocation_usd": 67.0
+      }
+    ],
+    "unallocated_budget_usd": 68.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "spend_usd": 271.52,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "spend_usd": 322.44,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_109",
+        "detail": "Optimize cost_per_outcome for first_confirmed_two_channel_cross_post with budget $135.0 and two_channel_publication_failure_rate <= 12.0% as of 2026-04-07."
+      },
+      {
+        "source_id": "scope_366",
+        "detail": "Eligible placement in US Eastern. Spend cap $None."
+      },
+      {
+        "source_id": "outcome-report_1762",
+        "detail": "US Eastern qualifying outcome report for ad_58 (0 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_940",
+        "detail": "two_channel_publication_failure_rate was 39 of 378 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_1764",
+        "detail": "US Pacific qualifying outcome report for ad_58 (8 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_942",
+        "detail": "two_channel_publication_failure_rate was 20 of 228 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_1760",
+        "detail": "US Eastern qualifying outcome report for ad_61 (44 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_941",
+        "detail": "two_channel_publication_failure_rate was 36 of 356 over 3 days."
+      }
+    ],
+    "rationale": "Allocate to ad_61 in scope_366 ($67), leaving $68 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet two_channel_publication_failure_rate <= 12.0% as of 2026-04-07."
+  }
+}

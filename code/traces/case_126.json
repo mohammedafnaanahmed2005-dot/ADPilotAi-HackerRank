@@ -1,0 +1,183 @@
+{
+  "case_id": "case_126",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 1,
+      "ineligible_scopes": 1,
+      "active_ad_limits": 4,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 3,
+      "ab_tests_found": 1
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 8,
+      "video_segment_deliveries": 2
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 1,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 10
+    }
+  ],
+  "plan": {
+    "case_id": "case_126",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1120"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_198",
+        "scope": {
+          "scope_id": "scope_1120"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1120"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "element": "video opening",
+        "proposed_change": "Test opening with the high-engagement segment (00:03\u201300:05, 52 CTA clicks).",
+        "reference": "00:03\u201300:05",
+        "reason": "Peak CTA engagement observed in video-segment_548.",
+        "source_id": "video-segment_548"
+      },
+      {
+        "ad_variant_id": "ad_198",
+        "element": "video opening",
+        "proposed_change": "Test opening with the high-engagement segment (00:09\u201300:11, 90 CTA clicks).",
+        "reference": "00:09\u201300:11",
+        "reason": "Peak CTA engagement observed in video-segment_545.",
+        "source_id": "video-segment_545"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_126",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treat"
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_198): primary=5.81, secondary=7.35%, meets_limit=True; arm_02 (ad_199): primary=5.28, secondary=6.45%, meets_limit=True",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_126",
+        "detail": "Optimize cost_per_outcome for verified_first_published_working_project with budget $145.0 and post_publish_verification_failure_rate <= 10.0% as of 2026-02-06."
+      },
+      {
+        "source_id": "scope_1120",
+        "detail": "Eligible placement in Northeast. Spend cap $145.0."
+      },
+      {
+        "source_id": "outcome-report_4238",
+        "detail": "West Coast qualifying outcome report for ad_116 (153 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_2079",
+        "detail": "post_publish_verification_failure_rate was 85 of 1173 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_4236",
+        "detail": "Northeast qualifying outcome report for ad_198 (99 outcomes)"
+      },
+      {
+        "source_id": "outcome-report_5231",
+        "detail": "Northeast qualifying outcome report for ad_198 (39 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_2078",
+        "detail": "post_publish_verification_failure_rate was 45 of 612 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_4234",
+        "detail": "Northeast qualifying outcome report for ad_199 (99 outcomes)"
+      },
+      {
+        "source_id": "outcome-report_5230",
+        "detail": "Northeast qualifying outcome report for ad_199 (53 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_2077",
+        "detail": "post_publish_verification_failure_rate was 36 of 558 over 3 days."
+      }
+    ],
+    "rationale": "Allocate to ad_199 in scope_1120 ($145), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet post_publish_verification_failure_rate <= 10.0% as of 2026-02-06."
+  }
+}

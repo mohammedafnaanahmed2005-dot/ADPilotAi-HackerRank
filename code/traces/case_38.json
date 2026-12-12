@@ -1,0 +1,143 @@
+{
+  "case_id": "case_38",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 1,
+      "ineligible_scopes": 1,
+      "active_ad_limits": 0,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 3,
+      "ab_tests_found": 0
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 5,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 1,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": true,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 2
+    }
+  ],
+  "plan": {
+    "case_id": "case_38",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "spend_usd": 1007.36,
+        "qualifying_outcomes": 384,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "spend_usd": 1007.36,
+        "qualifying_outcomes": 304,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "element": "Ad Variant Allocation",
+        "proposed_change": "Allocate the full budget of $145.0 to ad_67 in scope_329.",
+        "reference": "delivery_814",
+        "reason": "ad_67 achieves the lower cost per outcome of $2.62 while successfully meeting the secondary constraint of an 8.0% stock-related cancellation rate.",
+        "source_id": "outcome-report_1628"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "comp_ad_67_vs_ad_68",
+        "arms": [
+          "ad_67",
+          "ad_68"
+        ],
+        "varied": [
+          "ad_variant_id"
+        ],
+        "held_fixed": [
+          "scope_id"
+        ],
+        "finding": "ad_67 yielded a lower cost per outcome ($2.62) compared to ad_68 ($3.31) within scope_329 while maintaining compliance with the cancellation limit.",
+        "decision_rule": "Minimize cost_per_outcome subject to stock_related_cancellation_rate <= 8.0%",
+        "estimated_cost_usd": 145.0,
+        "available_for_test_usd": 145.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_1628",
+        "detail": "ad_67 delivers a confirmed cost_per_outcome of $2.62 in scope_329."
+      },
+      {
+        "source_id": "secondary-report_883",
+        "detail": "ad_67 meets the secondary stock_related_cancellation_rate constraint at exactly 8.0%."
+      }
+    ],
+    "rationale": "Ad variant ad_67 is selected for the $145 budget allocation in scope_329 because it delivers the optimal cost per outcome of $2.62 while fully satisfying the 8% stock-related cancellation rate threshold. In comparison, ad_68 incurs a higher cost per outcome of $3.31, making ad_67 the more efficient choice."
+  }
+}

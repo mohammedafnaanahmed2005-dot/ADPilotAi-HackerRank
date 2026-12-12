@@ -1,0 +1,133 @@
+{
+  "case_id": "case_365",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 2,
+      "ineligible_scopes": 0,
+      "active_ad_limits": 3,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 2,
+      "ab_tests_found": 0
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 7,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 0,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 7
+    }
+  ],
+  "plan": {
+    "case_id": "case_365",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_877"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_877"
+        },
+        "spend_usd": 1609.58,
+        "qualifying_outcomes": 336,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_878"
+        },
+        "spend_usd": 1609.58,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_365",
+        "detail": "Optimize cost_per_outcome for retained_order_with_featured_creme_bar with budget $160.0 and featured_bar_substitution_rate <= 10.0% as of 2026-05-06."
+      },
+      {
+        "source_id": "scope_877",
+        "detail": "Eligible placement in Northeast. Spend cap $160.0."
+      },
+      {
+        "source_id": "scope_878",
+        "detail": "Eligible placement in Midwest. Spend cap $160.0."
+      },
+      {
+        "source_id": "outcome-report_3495",
+        "detail": "Northeast qualifying outcome report for ad_127 (336 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1731",
+        "detail": "featured_bar_substitution_rate was 42 of 658 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_3497",
+        "detail": "Midwest qualifying outcome report for ad_128 (252 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1732",
+        "detail": "featured_bar_substitution_rate was 110 of 1450 over 3 days."
+      }
+    ],
+    "rationale": "Allocate to ad_127 in scope_877 ($160), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet featured_bar_substitution_rate <= 10.0% as of 2026-05-06."
+  }
+}

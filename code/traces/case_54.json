@@ -1,0 +1,142 @@
+{
+  "case_id": "case_54",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 1,
+      "ineligible_scopes": 1,
+      "active_ad_limits": 3,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 3,
+      "ab_tests_found": 0
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 8,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 1,
+      "allocations_count": 2,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": true,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 2
+    }
+  ],
+  "plan": {
+    "case_id": "case_54",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "allocation_usd": 150.0
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "allocation_usd": 10.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "spend_usd": 1453.08,
+        "qualifying_outcomes": 336,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 336.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "spend_usd": 1453.08,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 156.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": null,
+        "arms": [
+          "ad_41",
+          "ad_42"
+        ],
+        "varied": [
+          "ad_variant_id"
+        ],
+        "held_fixed": [
+          "scope_id",
+          "market"
+        ],
+        "finding": "Both ad_41 and ad_42 meet the secondary return rate ceiling of <= 10.0%, but ad_41 yields higher confirmed outcomes under the $160 budget constraint.",
+        "decision_rule": "Select the signed booking that maximizes confirmed outcomes while staying within budget and meeting return rate ceilings.",
+        "estimated_cost_usd": 150.0,
+        "available_for_test_usd": 160.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "secondary-report_894",
+        "detail": "ad_41 eligible_fold8_return_rate is 7.63% which meets the <= 10.0% limit."
+      },
+      {
+        "source_id": "secondary-report_895",
+        "detail": "ad_42 eligible_fold8_return_rate is 7.41% which meets the <= 10.0% limit."
+      }
+    ],
+    "rationale": "Ad_41 is selected for the California booking because its signed block allocation of $150.00 fits within the $160.00 budget and satisfies the return rate ceiling of 10.0%. Both candidates respect the secondary threshold, but ad_41 delivers the highest confirmed outcomes."
+  }
+}

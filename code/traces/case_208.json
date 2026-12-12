@@ -1,0 +1,211 @@
+{
+  "case_id": "case_208",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 2,
+      "ineligible_scopes": 1,
+      "active_ad_limits": 0,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 6,
+      "ab_tests_found": 0
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 8,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 4,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 4,
+      "evidence_refs_count": 15
+    }
+  ],
+  "plan": {
+    "case_id": "case_208",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_766"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_766"
+        },
+        "spend_usd": 737.16,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 5.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_767"
+        },
+        "spend_usd": 737.16,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_766"
+        },
+        "spend_usd": 737.16,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_767"
+        },
+        "spend_usd": 737.16,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_208",
+        "detail": "Optimize cost_per_outcome for four_distinct_lines_active_and_ports_complete with budget $145.0 and number_transfer_failure_rate <= 10.0% as of 2026-03-14."
+      },
+      {
+        "source_id": "scope_766",
+        "detail": "Eligible placement in Dallas\u2013Fort Worth. Spend cap $145.0."
+      },
+      {
+        "source_id": "scope_767",
+        "detail": "Eligible placement in Dallas\u2013Fort Worth. Spend cap $0.0."
+      },
+      {
+        "source_id": "outcome-report_3123",
+        "detail": "Dallas\u2013Fort Worth qualifying outcome report for ad_28 (132 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1553",
+        "detail": "number_transfer_failure_rate was 10 of 175 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_3127",
+        "detail": "Dallas\u2013Fort Worth qualifying outcome report for ad_28 (78 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1555",
+        "detail": "number_transfer_failure_rate was 9 of 135 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_3131",
+        "detail": "Houston qualifying outcome report for ad_28 (150 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1557",
+        "detail": "number_transfer_failure_rate was 28 of 392 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_3125",
+        "detail": "Dallas\u2013Fort Worth qualifying outcome report for ad_29 (84 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1554",
+        "detail": "number_transfer_failure_rate was 25 of 345 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_3129",
+        "detail": "Dallas\u2013Fort Worth qualifying outcome report for ad_29 (156 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1556",
+        "detail": "number_transfer_failure_rate was 39 of 522 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_3133",
+        "detail": "Houston qualifying outcome report for ad_29 (204 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1558",
+        "detail": "number_transfer_failure_rate was 58 of 783 over 3 days."
+      }
+    ],
+    "rationale": "Allocate to ad_28 in scope_766 ($145), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet number_transfer_failure_rate <= 10.0% as of 2026-03-14."
+  }
+}

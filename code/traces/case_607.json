@@ -1,0 +1,137 @@
+{
+  "case_id": "case_607",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 1,
+      "ineligible_scopes": 2,
+      "active_ad_limits": 0,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 4,
+      "ab_tests_found": 0
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 8,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 2,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 8
+    }
+  ],
+  "plan": {
+    "case_id": "case_607",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1367"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1367"
+        },
+        "spend_usd": 903.21,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_1367"
+        },
+        "spend_usd": 903.21,
+        "qualifying_outcomes": 121,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_607",
+        "detail": "Optimize cost_per_outcome for first_completed_eligible_trade_in_estimate with budget $155.0 and invalid_estimate_rate <= 8.0% as of 2026-11-08."
+      },
+      {
+        "source_id": "scope_1367",
+        "detail": "Eligible placement in California. Spend cap $155.0."
+      },
+      {
+        "source_id": "outcome-report_4941",
+        "detail": "California qualifying outcome report for ad_37 (165 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_2365",
+        "detail": "invalid_estimate_rate was 22 of 407 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_4943",
+        "detail": "California qualifying outcome report for ad_38 (121 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_2366",
+        "detail": "invalid_estimate_rate was 33 of 561 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_4945",
+        "detail": "New York qualifying outcome report for ad_38 (275 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_2367",
+        "detail": "invalid_estimate_rate was 35 of 715 over 3 days."
+      }
+    ],
+    "rationale": "Allocate to ad_37 in scope_1367 ($155), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet invalid_estimate_rate <= 8.0% as of 2026-11-08."
+  }
+}

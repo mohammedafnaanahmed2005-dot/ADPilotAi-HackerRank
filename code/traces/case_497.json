@@ -1,0 +1,137 @@
+{
+  "case_id": "case_497",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 1,
+      "ineligible_scopes": 1,
+      "active_ad_limits": 0,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 3,
+      "ab_tests_found": 0
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 8,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 1,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 8
+    }
+  ],
+  "plan": {
+    "case_id": "case_497",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_581"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_581"
+        },
+        "spend_usd": 680.48,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_581"
+        },
+        "spend_usd": 680.48,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_497",
+        "detail": "Optimize cost_per_outcome for verified_first_published_working_project with budget $145.0 and post_publish_verification_failure_rate <= 10.0% as of 2026-02-08."
+      },
+      {
+        "source_id": "scope_581",
+        "detail": "Eligible placement in Northeast. Spend cap $None."
+      },
+      {
+        "source_id": "outcome-report_2506",
+        "detail": "Northeast qualifying outcome report for ad_113 (152 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1267",
+        "detail": "post_publish_verification_failure_rate was 80 of 800 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_2510",
+        "detail": "West Coast qualifying outcome report for ad_113 (200 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1269",
+        "detail": "post_publish_verification_failure_rate was 54 of 600 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_2508",
+        "detail": "Northeast qualifying outcome report for ad_114 (112 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1268",
+        "detail": "post_publish_verification_failure_rate was 40 of 500 over 3 days."
+      }
+    ],
+    "rationale": "Allocate to ad_113 in scope_581 ($145), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet post_publish_verification_failure_rate <= 10.0% as of 2026-02-08."
+  }
+}

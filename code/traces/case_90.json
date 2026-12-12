@@ -1,0 +1,161 @@
+{
+  "case_id": "case_90",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 1,
+      "ineligible_scopes": 2,
+      "active_ad_limits": 0,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 6,
+      "ab_tests_found": 0
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 7,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 4,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 14
+    }
+  ],
+  "plan": {
+    "case_id": "case_90",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_683"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_683"
+        },
+        "spend_usd": 188.62,
+        "qualifying_outcomes": 38,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 38.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.28,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_683"
+        },
+        "spend_usd": 188.62,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 22.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.36,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_90",
+        "detail": "Optimize max_confirmed_outcomes for net_fulfilled_featured_apple_unit with budget $125.0 and late_gift_fulfillment_rate <= 6.0% as of 2026-12-19."
+      },
+      {
+        "source_id": "scope_683",
+        "detail": "Eligible placement in Twin Cities. Spend cap $125.0."
+      },
+      {
+        "source_id": "outcome-report_2861",
+        "detail": "Twin Cities qualifying outcome report for ad_09 (38 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1427",
+        "detail": "late_gift_fulfillment_rate was 8 of 244 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_2865",
+        "detail": "Twin Cities qualifying outcome report for ad_09 (20 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1429",
+        "detail": "late_gift_fulfillment_rate was 10 of 288 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_2869",
+        "detail": "Chicago qualifying outcome report for ad_09 (44 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1431",
+        "detail": "late_gift_fulfillment_rate was 6 of 184 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_2863",
+        "detail": "Twin Cities qualifying outcome report for ad_11 (22 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1428",
+        "detail": "late_gift_fulfillment_rate was 8 of 238 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_2867",
+        "detail": "Twin Cities qualifying outcome report for ad_11 (46 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1430",
+        "detail": "late_gift_fulfillment_rate was 8 of 240 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_2871",
+        "detail": "Chicago qualifying outcome report for ad_11 (62 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1432",
+        "detail": "late_gift_fulfillment_rate was 4 of 116 over 3 days."
+      }
+    ],
+    "rationale": "Allocate to ad_09 in scope_683 ($125), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet late_gift_fulfillment_rate <= 6.0% as of 2026-12-19."
+  }
+}

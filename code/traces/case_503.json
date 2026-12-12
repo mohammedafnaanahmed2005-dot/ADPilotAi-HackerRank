@@ -1,0 +1,158 @@
+{
+  "case_id": "case_503",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 1,
+      "ineligible_scopes": 1,
+      "active_ad_limits": 0,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 3,
+      "ab_tests_found": 1
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 8,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 1,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 8
+    }
+  ],
+  "plan": {
+    "case_id": "case_503",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_186",
+        "scope": {
+          "scope_id": "scope_246"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_246"
+        },
+        "spend_usd": 324.68,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.68,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_186",
+        "scope": {
+          "scope_id": "scope_246"
+        },
+        "spend_usd": 324.68,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 11.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_503",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Cursor control in Northeast. The caption opens with \u201cRun one prompt across multiple models. Pick the best ou"
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, a"
+        ],
+        "finding": "arm_01 (ad_135): primary=6.76, secondary=10.68%, meets_limit=True; arm_02 (ad_186): primary=3.12, secondary=11.46%, meets_limit=True",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_503",
+        "detail": "Optimize cost_per_outcome for first_submitted_review_of_passing_agent_change with budget $125.0 and first_exercise_test_failure_rate <= 12.0% as of 2026-10-09."
+      },
+      {
+        "source_id": "scope_246",
+        "detail": "Eligible placement in Northeast. Spend cap $125.0."
+      },
+      {
+        "source_id": "outcome-report_1464",
+        "detail": "Northeast qualifying outcome report for ad_135 (48 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_802",
+        "detail": "first_exercise_test_failure_rate was 33 of 309 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_1468",
+        "detail": "West Coast qualifying outcome report for ad_136 (124 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_804",
+        "detail": "first_exercise_test_failure_rate was 56 of 500 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_1466",
+        "detail": "Northeast qualifying outcome report for ad_186 (104 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_803",
+        "detail": "first_exercise_test_failure_rate was 44 of 384 over 3 days."
+      }
+    ],
+    "rationale": "Allocate to ad_186 in scope_246 ($125), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet first_exercise_test_failure_rate <= 12.0% as of 2026-10-09."
+  }
+}

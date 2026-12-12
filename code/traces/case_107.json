@@ -1,0 +1,167 @@
+{
+  "case_id": "case_107",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 1,
+      "ineligible_scopes": 1,
+      "active_ad_limits": 0,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 3,
+      "ab_tests_found": 1
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 8,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 1,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 10
+    }
+  ],
+  "plan": {
+    "case_id": "case_107",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "spend_usd": 582.48,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "spend_usd": 582.48,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_107",
+        "arms": [
+          "arm_01",
+          "arm_02",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delive"
+        ],
+        "finding": "arm_01 (ad_41): primary=7.28, secondary=8.7%, meets_limit=True; arm_02 (ad_156): primary=3.47, secondary=8.55%, meets_limit=True; arm_02 (ad_156): primary=3.47, secondary=8.55%, meets_limit=True",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_107",
+        "detail": "Optimize cost_per_outcome for retained_eligible_fold8_switcher_order with budget $160.0 and eligible_fold8_return_rate <= 10.0% as of 2026-03-27."
+      },
+      {
+        "source_id": "scope_160",
+        "detail": "Eligible placement in California. Spend cap $160.0."
+      },
+      {
+        "source_id": "outcome-report_1204",
+        "detail": "California qualifying outcome report for ad_156 (40 outcomes)"
+      },
+      {
+        "source_id": "outcome-report_1206",
+        "detail": "California qualifying outcome report for ad_156 (128 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_665",
+        "detail": "eligible_fold8_return_rate was 48 of 600 over 7 days."
+      },
+      {
+        "source_id": "secondary-report_666",
+        "detail": "eligible_fold8_return_rate was 32 of 336 over 7 days."
+      },
+      {
+        "source_id": "outcome-report_1202",
+        "detail": "California qualifying outcome report for ad_41 (80 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_664",
+        "detail": "eligible_fold8_return_rate was 48 of 552 over 7 days."
+      },
+      {
+        "source_id": "outcome-report_1208",
+        "detail": "Texas qualifying outcome report for ad_42 (156 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_667",
+        "detail": "eligible_fold8_return_rate was 40 of 465 over 7 days."
+      }
+    ],
+    "rationale": "Allocate to ad_156 in scope_160 ($160), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet eligible_fold8_return_rate <= 10.0% as of 2026-03-27."
+  }
+}

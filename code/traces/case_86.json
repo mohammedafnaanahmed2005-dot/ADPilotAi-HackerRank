@@ -1,0 +1,183 @@
+{
+  "case_id": "case_86",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 1,
+      "ineligible_scopes": 1,
+      "active_ad_limits": 4,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 3,
+      "ab_tests_found": 1
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 7,
+      "video_segment_deliveries": 2
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 1,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 10
+    }
+  ],
+  "plan": {
+    "case_id": "case_86",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 221,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.06,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "element": "video opening",
+        "proposed_change": "Test opening with the high-engagement segment (00:02\u201300:03, 63 CTA clicks).",
+        "reference": "00:02\u201300:03",
+        "reason": "Peak CTA engagement observed in video-segment_608.",
+        "source_id": "video-segment_608"
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "element": "video opening",
+        "proposed_change": "Test opening with the high-engagement segment (00:02\u201300:03, 82 CTA clicks).",
+        "reference": "00:02\u201300:03",
+        "reason": "Peak CTA engagement observed in video-segment_605.",
+        "source_id": "video-segment_605"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_86",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treat"
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_209): primary=4.06, secondary=7.41%, meets_limit=True; arm_02 (ad_208): primary=3.58, secondary=6.52%, meets_limit=True",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_86",
+        "detail": "Optimize cost_per_outcome for retained_order_with_featured_creme_bar with budget $160.0 and featured_bar_substitution_rate <= 10.0% as of 2026-05-07."
+      },
+      {
+        "source_id": "scope_1106",
+        "detail": "Eligible placement in Northeast. Spend cap $160.0."
+      },
+      {
+        "source_id": "outcome-report_4196",
+        "detail": "Midwest qualifying outcome report for ad_130 (168 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_2061",
+        "detail": "featured_bar_substitution_rate was 80 of 1112 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_4192",
+        "detail": "Northeast qualifying outcome report for ad_208 (120 outcomes)"
+      },
+      {
+        "source_id": "outcome-report_5250",
+        "detail": "Northeast qualifying outcome report for ad_208 (101 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_2059",
+        "detail": "featured_bar_substitution_rate was 24 of 368 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_4194",
+        "detail": "Northeast qualifying outcome report for ad_209 (120 outcomes)"
+      },
+      {
+        "source_id": "outcome-report_5251",
+        "detail": "Northeast qualifying outcome report for ad_209 (75 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_2060",
+        "detail": "featured_bar_substitution_rate was 32 of 432 over 3 days."
+      }
+    ],
+    "rationale": "Allocate to ad_208 in scope_1106 ($160), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet featured_bar_substitution_rate <= 10.0% as of 2026-05-07."
+  }
+}

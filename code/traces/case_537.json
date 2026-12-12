@@ -1,0 +1,171 @@
+{
+  "case_id": "case_537",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 2,
+      "ineligible_scopes": 0,
+      "active_ad_limits": 2,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 3,
+      "ab_tests_found": 0
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 6,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 3,
+      "rejected": 0,
+      "allocations_count": 2,
+      "unallocated_budget_usd": 30.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 3,
+      "evidence_refs_count": 9
+    }
+  ],
+  "plan": {
+    "case_id": "case_537",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_996"
+        },
+        "allocation_usd": 65.0
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_997"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 30.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_996"
+        },
+        "spend_usd": 480.15,
+        "qualifying_outcomes": 35,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_996"
+        },
+        "spend_usd": 480.15,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 15.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_997"
+        },
+        "spend_usd": 510.15,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 25.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_537",
+        "detail": "Optimize cost_per_outcome for attended_qualified_token_spend_demo with budget $130.0 and qualified_demo_no_show_rate <= 20.0% as of 2026-01-14."
+      },
+      {
+        "source_id": "scope_996",
+        "detail": "Eligible placement in Northeast. Spend cap $65.0."
+      },
+      {
+        "source_id": "scope_997",
+        "detail": "Eligible placement in West Coast. Spend cap $35.0."
+      },
+      {
+        "source_id": "outcome-report_3844",
+        "detail": "Northeast qualifying outcome report for ad_54 (35 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1898",
+        "detail": "qualified_demo_no_show_rate was 46 of 256 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_3846",
+        "detail": "Northeast qualifying outcome report for ad_55 (65 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1899",
+        "detail": "qualified_demo_no_show_rate was 21 of 135 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_3848",
+        "detail": "West Coast qualifying outcome report for ad_55 (20 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1900",
+        "detail": "qualified_demo_no_show_rate was 51 of 288 over 3 days."
+      }
+    ],
+    "rationale": "Allocate to ad_55 in scope_996 ($65), ad_55 in scope_997 ($35), leaving $30 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet qualified_demo_no_show_rate <= 20.0% as of 2026-01-14."
+  }
+}

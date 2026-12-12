@@ -1,0 +1,158 @@
+{
+  "case_id": "case_411",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 1,
+      "ineligible_scopes": 1,
+      "active_ad_limits": 0,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 3,
+      "ab_tests_found": 1
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 13,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 1,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 8
+    }
+  ],
+  "plan": {
+    "case_id": "case_411",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_171",
+        "scope": {
+          "scope_id": "scope_202"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_171",
+        "scope": {
+          "scope_id": "scope_202"
+        },
+        "spend_usd": 640.8,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_202"
+        },
+        "spend_usd": 640.8,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_411",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Flipkart control in Hyderabad. The caption opens with \u201cNew to Flipkart? Check the first-order offer in the a"
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, C"
+        ],
+        "finding": "arm_01 (ad_85): primary=7.63, secondary=9.09%, meets_limit=True; arm_02 (ad_171): primary=3.81, secondary=9.09%, meets_limit=True",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_411",
+        "detail": "Optimize cost_per_outcome for first_paid_delivered_eligible_app_order with budget $120.0 and first_order_delivery_failure_rate <= 10.0% as of 2026-11-20."
+      },
+      {
+        "source_id": "scope_202",
+        "detail": "Eligible placement in Hyderabad. Spend cap $120.0."
+      },
+      {
+        "source_id": "outcome-report_1332",
+        "detail": "Hyderabad qualifying outcome report for ad_171 (168 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_732",
+        "detail": "first_order_delivery_failure_rate was 66 of 726 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_1330",
+        "detail": "Hyderabad qualifying outcome report for ad_85 (84 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_731",
+        "detail": "first_order_delivery_failure_rate was 60 of 660 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_1334",
+        "detail": "Pune qualifying outcome report for ad_86 (198 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_733",
+        "detail": "first_order_delivery_failure_rate was 54 of 582 over 3 days."
+      }
+    ],
+    "rationale": "Allocate to ad_171 in scope_202 ($120), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet first_order_delivery_failure_rate <= 10.0% as of 2026-11-20."
+  }
+}

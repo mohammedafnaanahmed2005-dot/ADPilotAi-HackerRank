@@ -1,0 +1,140 @@
+{
+  "case_id": "case_495",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 2,
+      "ineligible_scopes": 0,
+      "active_ad_limits": 3,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 2,
+      "ab_tests_found": 0
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 5,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 0,
+      "allocations_count": 2,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 7
+    }
+  ],
+  "plan": {
+    "case_id": "case_495",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1433"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1434"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1433"
+        },
+        "spend_usd": 546.0,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1434"
+        },
+        "spend_usd": 546.0,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_495",
+        "detail": "Optimize cost_per_outcome for verified_first_sandbox_campaign_published with budget $120.0 and first_sandbox_publish_failure_rate <= 10.0% as of 2026-08-25."
+      },
+      {
+        "source_id": "scope_1433",
+        "detail": "Eligible placement in Texas. Spend cap $105.0."
+      },
+      {
+        "source_id": "scope_1434",
+        "detail": "Eligible placement in New York. Spend cap $85.0."
+      },
+      {
+        "source_id": "outcome-report_5118",
+        "detail": "Texas qualifying outcome report for ad_131 (84 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_2452",
+        "detail": "first_sandbox_publish_failure_rate was 20 of 240 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_5120",
+        "detail": "New York qualifying outcome report for ad_132 (60 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_2453",
+        "detail": "first_sandbox_publish_failure_rate was 20 of 288 over 3 days."
+      }
+    ],
+    "rationale": "Allocate to ad_131 in scope_1433 ($70), ad_132 in scope_1434 ($50), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet first_sandbox_publish_failure_rate <= 10.0% as of 2026-08-25."
+  }
+}

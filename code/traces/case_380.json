@@ -1,0 +1,141 @@
+{
+  "case_id": "case_380",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 1,
+      "ineligible_scopes": 1,
+      "active_ad_limits": 0,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 3,
+      "ab_tests_found": 0
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 8,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 1,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 9
+    }
+  ],
+  "plan": {
+    "case_id": "case_380",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_521"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_521"
+        },
+        "spend_usd": 538.79,
+        "qualifying_outcomes": 182,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.96,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": 88.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 85.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_521"
+        },
+        "spend_usd": 538.79,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": 85.42,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 85.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_380",
+        "detail": "Optimize cost_per_outcome for confirmed_eligible_gift_claim with budget $135.0 and approved_poster_share_of_qr_entries >= 85.0% as of 2026-12-11."
+      },
+      {
+        "source_id": "scope_521",
+        "detail": "Eligible placement in Greater London. Spend cap $135.0."
+      },
+      {
+        "source_id": "outcome-report_2303",
+        "detail": "Greater London qualifying outcome report for ad_21 (126 outcomes)"
+      },
+      {
+        "source_id": "outcome-report_2306",
+        "detail": "Greater London qualifying outcome report for ad_21 (56 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_2513",
+        "detail": "approved_poster_share_of_qr_entries was 106 of 120 over 7 days."
+      },
+      {
+        "source_id": "outcome-report_2308",
+        "detail": "Dublin qualifying outcome report for ad_21 (161 outcomes)"
+      },
+      {
+        "source_id": "outcome-report_2305",
+        "detail": "Greater London qualifying outcome report for ad_23 (84 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_2514",
+        "detail": "approved_poster_share_of_qr_entries was 98 of 120 over 7 days."
+      },
+      {
+        "source_id": "secondary-report_2515",
+        "detail": "approved_poster_share_of_qr_entries was 107 of 120 over 7 days."
+      }
+    ],
+    "rationale": "Allocate to ad_21 in scope_521 ($135), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet approved_poster_share_of_qr_entries >= 85.0% as of 2026-12-11."
+  }
+}

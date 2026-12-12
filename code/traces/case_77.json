@@ -1,0 +1,158 @@
+{
+  "case_id": "case_77",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 1,
+      "ineligible_scopes": 1,
+      "active_ad_limits": 0,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 3,
+      "ab_tests_found": 1
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 6,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 1,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 8
+    }
+  ],
+  "plan": {
+    "case_id": "case_77",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_158",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_158",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "spend_usd": 720.12,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "spend_usd": 720.12,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_77",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the NVIDIA control in Northeast. The caption opens with \u201cPlanning an AI factory? Read the NVIDIA DGX guide for a"
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, a"
+        ],
+        "finding": "arm_01 (ad_46): primary=9.23, secondary=7.14%, meets_limit=True; arm_02 (ad_158): primary=4.45, secondary=7.14%, meets_limit=True",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_77",
+        "detail": "Optimize cost_per_outcome for unique_confirmed_ai_factory_guide_download with budget $120.0 and failed_guide_delivery_rate <= 8.0% as of 2026-08-22."
+      },
+      {
+        "source_id": "scope_167",
+        "detail": "Eligible placement in Northeast. Spend cap $120.0."
+      },
+      {
+        "source_id": "outcome-report_1226",
+        "detail": "Northeast qualifying outcome report for ad_158 (162 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_676",
+        "detail": "failed_guide_delivery_rate was 48 of 672 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_1224",
+        "detail": "Northeast qualifying outcome report for ad_46 (78 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_675",
+        "detail": "failed_guide_delivery_rate was 36 of 504 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_1228",
+        "detail": "West Coast qualifying outcome report for ad_47 (192 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_677",
+        "detail": "failed_guide_delivery_rate was 42 of 594 over 3 days."
+      }
+    ],
+    "rationale": "Allocate to ad_158 in scope_167 ($120), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet failed_guide_delivery_rate <= 8.0% as of 2026-08-22."
+  }
+}

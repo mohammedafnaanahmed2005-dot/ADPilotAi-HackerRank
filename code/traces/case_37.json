@@ -1,0 +1,173 @@
+{
+  "case_id": "case_37",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 2,
+      "ineligible_scopes": 0,
+      "active_ad_limits": 2,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 3,
+      "ab_tests_found": 0
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 5,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 3,
+      "rejected": 0,
+      "allocations_count": 2,
+      "unallocated_budget_usd": 30.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": true,
+      "decision_metrics_count": 3,
+      "evidence_refs_count": 2
+    }
+  ],
+  "plan": {
+    "case_id": "case_37",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "allocation_usd": 65.0
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_656"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 30.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "spend_usd": 1045.0,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "spend_usd": 1045.0,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.91,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_656"
+        },
+        "spend_usd": 1110.34,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "element": "ad_copy",
+        "proposed_change": "Fund ad_98 as the primary creative variant across Colorado (scope_655) and Texas (scope_656) due to superior cost-per-outcome efficiency.",
+        "reference": "delivery_1314",
+        "reason": "ad_98 achieved a cost per outcome of $6.79 in Colorado and $20.19 in Texas, outperforming ad_97.",
+        "source_id": "outcome-report_2768"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "comp_1",
+        "arms": [
+          "ad_98",
+          "ad_97"
+        ],
+        "varied": [
+          "creative_variant"
+        ],
+        "held_fixed": [
+          "scope"
+        ],
+        "finding": "ad_98 delivered a lower cost per outcome ($6.79) compared to ad_97 ($11.88) in Colorado.",
+        "decision_rule": "Minimize cost_per_outcome while keeping seven_day_uninstall_rate <= 10.0%",
+        "estimated_cost_usd": 130.0,
+        "available_for_test_usd": 30.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_2768",
+        "detail": "ad_98 achieved 154 qualifying outcomes in Colorado at a cost per outcome of $6.79."
+      },
+      {
+        "source_id": "outcome-report_2772",
+        "detail": "ad_98 achieved 55 qualifying outcomes in Texas at a cost per outcome of $20.19."
+      }
+    ],
+    "rationale": "We recommend funding ad_98 because it successfully drives fulfilled first app orders with superior efficiency compared to ad_97. The verified allocations fully utilize the $100.00 across Colorado and Texas while meeting the secondary uninstall rate threshold. Unallocated budget remains available for further scaling where results support it."
+  }
+}

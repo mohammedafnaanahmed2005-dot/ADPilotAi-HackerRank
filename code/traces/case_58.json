@@ -1,0 +1,159 @@
+{
+  "case_id": "case_58",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 1,
+      "ineligible_scopes": 2,
+      "active_ad_limits": 0,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 3,
+      "ab_tests_found": 1
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 5,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 1,
+      "rejected": 2,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 8
+    }
+  ],
+  "plan": {
+    "case_id": "case_58",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "spend_usd": 615.9,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "spend_usd": 615.9,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_58",
+        "arms": [
+          "arm_01",
+          "arm_02",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delive"
+        ],
+        "finding": "arm_01 (ad_131): primary=11.2, secondary=8.89%, meets_limit=True; arm_02 (ad_184): primary=None, secondary=8.77%, meets_limit=True; arm_02 (ad_184): primary=None, secondary=8.77%, meets_limit=True",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_58",
+        "detail": "Optimize cost_per_outcome for verified_first_sandbox_campaign_published with budget $120.0 and first_sandbox_publish_failure_rate <= 10.0% as of 2026-08-28."
+      },
+      {
+        "source_id": "scope_241",
+        "detail": "Eligible placement in Texas. Spend cap $120.0."
+      },
+      {
+        "source_id": "outcome-report_1450",
+        "detail": "Texas qualifying outcome report for ad_131 (55 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_795",
+        "detail": "first_sandbox_publish_failure_rate was 28 of 315 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_1456",
+        "detail": "New York qualifying outcome report for ad_132 (135 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_798",
+        "detail": "first_sandbox_publish_failure_rate was 35 of 410 over 3 days."
+      },
+      {
+        "source_id": "secondary-report_796",
+        "detail": "first_sandbox_publish_failure_rate was 30 of 355 over 3 days."
+      },
+      {
+        "source_id": "secondary-report_797",
+        "detail": "first_sandbox_publish_failure_rate was 20 of 215 over 3 days."
+      }
+    ],
+    "rationale": "Allocate to ad_131 in scope_241 ($120), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet first_sandbox_publish_failure_rate <= 10.0% as of 2026-08-28."
+  }
+}

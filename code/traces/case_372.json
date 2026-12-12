@@ -1,0 +1,161 @@
+{
+  "case_id": "case_372",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 1,
+      "ineligible_scopes": 2,
+      "active_ad_limits": 0,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 6,
+      "ab_tests_found": 0
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 9,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 4,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 2,
+      "evidence_refs_count": 14
+    }
+  ],
+  "plan": {
+    "case_id": "case_372",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_886"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_886"
+        },
+        "spend_usd": 979.77,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_886"
+        },
+        "spend_usd": 979.77,
+        "qualifying_outcomes": 209,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_372",
+        "detail": "Optimize cost_per_outcome for retained_eligible_soundgear_clips_order with budget $150.0 and eligible_soundgear_clips_return_rate <= 10.0% as of 2026-07-17."
+      },
+      {
+        "source_id": "scope_886",
+        "detail": "Eligible placement in California. Spend cap $150.0."
+      },
+      {
+        "source_id": "outcome-report_3511",
+        "detail": "California qualifying outcome report for ad_117 (165 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1739",
+        "detail": "eligible_soundgear_clips_return_rate was 56 of 735 over 7 days."
+      },
+      {
+        "source_id": "outcome-report_3515",
+        "detail": "California qualifying outcome report for ad_117 (66 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1741",
+        "detail": "eligible_soundgear_clips_return_rate was 33 of 407 over 7 days."
+      },
+      {
+        "source_id": "outcome-report_3519",
+        "detail": "Florida qualifying outcome report for ad_117 (198 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1743",
+        "detail": "eligible_soundgear_clips_return_rate was 22 of 429 over 7 days."
+      },
+      {
+        "source_id": "outcome-report_3513",
+        "detail": "California qualifying outcome report for ad_118 (77 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1740",
+        "detail": "eligible_soundgear_clips_return_rate was 63 of 765 over 7 days."
+      },
+      {
+        "source_id": "outcome-report_3517",
+        "detail": "California qualifying outcome report for ad_118 (209 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1742",
+        "detail": "eligible_soundgear_clips_return_rate was 33 of 550 over 7 days."
+      },
+      {
+        "source_id": "outcome-report_3521",
+        "detail": "Florida qualifying outcome report for ad_118 (297 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1744",
+        "detail": "eligible_soundgear_clips_return_rate was 110 of 1480 over 7 days."
+      }
+    ],
+    "rationale": "Allocate to ad_118 in scope_886 ($150), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet eligible_soundgear_clips_return_rate <= 10.0% as of 2026-07-17."
+  }
+}

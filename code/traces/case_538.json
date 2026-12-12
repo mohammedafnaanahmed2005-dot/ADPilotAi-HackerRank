@@ -1,0 +1,211 @@
+{
+  "case_id": "case_538",
+  "trace_steps": [
+    {
+      "tool": "Tool A - Client Brief Retrieval",
+      "eligible_scopes": 2,
+      "ineligible_scopes": 1,
+      "active_ad_limits": 0,
+      "extracted_constraints": {
+        "per_ad_outcome_value_usd": {},
+        "min_confirmed_outcomes": null,
+        "allow_multiple_ads_per_scope": false
+      }
+    },
+    {
+      "tool": "Tool B - Performance Retrieval",
+      "candidates_found": 6,
+      "ab_tests_found": 0
+    },
+    {
+      "tool": "Tool C - Creative Inspection",
+      "ads_inspected": 8,
+      "video_segment_deliveries": 0
+    },
+    {
+      "tool": "Tool D & E - Decision & Budget Optimization",
+      "eligible_passing": 2,
+      "rejected": 4,
+      "allocations_count": 1,
+      "unallocated_budget_usd": 0.0
+    },
+    {
+      "tool": "Plan Synthesis",
+      "llm_used": false,
+      "decision_metrics_count": 4,
+      "evidence_refs_count": 15
+    }
+  ],
+  "plan": {
+    "case_id": "case_538",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_998"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.92,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_998"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 3.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 3.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_538",
+        "detail": "Optimize cost_per_outcome for confirmed_eligible_gift_claim with budget $135.0 and rejected_eligible_area_claim_rate <= 8.0% as of 2026-12-12."
+      },
+      {
+        "source_id": "scope_998",
+        "detail": "Eligible placement in Greater London. Spend cap $0.0."
+      },
+      {
+        "source_id": "scope_999",
+        "detail": "Eligible placement in Greater London. Spend cap $135.0."
+      },
+      {
+        "source_id": "outcome-report_3859",
+        "detail": "West Midlands qualifying outcome report for ad_21 (160 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1905",
+        "detail": "rejected_eligible_area_claim_rate was 24 of 512 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_3851",
+        "detail": "Greater London qualifying outcome report for ad_21 (136 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1901",
+        "detail": "rejected_eligible_area_claim_rate was 27 of 549 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_3855",
+        "detail": "Greater London qualifying outcome report for ad_21 (64 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1903",
+        "detail": "rejected_eligible_area_claim_rate was 40 of 712 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_3861",
+        "detail": "West Midlands qualifying outcome report for ad_23 (232 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1906",
+        "detail": "rejected_eligible_area_claim_rate was 32 of 640 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_3853",
+        "detail": "Greater London qualifying outcome report for ad_23 (72 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1902",
+        "detail": "rejected_eligible_area_claim_rate was 8 of 232 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_3857",
+        "detail": "Greater London qualifying outcome report for ad_23 (168 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1904",
+        "detail": "rejected_eligible_area_claim_rate was 16 of 456 over 3 days."
+      }
+    ],
+    "rationale": "Allocate to ad_23 in scope_999 ($135), leaving $0 unallocated due to scope/ad caps or unsupported/ineligible options. All funded placements meet rejected_eligible_area_claim_rate <= 8.0% as of 2026-12-12."
+  }
+}
