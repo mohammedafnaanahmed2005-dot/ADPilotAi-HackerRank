@@ -2,16 +2,19 @@
 
 AdPilot AI is a multi-step LangGraph marketing decision agent and independent evaluation system built for the **HackerRank Orchestrate – December 2026** challenge.
 
-## Architecture
+## Approach Overview
 
-1. **Marketing Decision Agent (`agent/decision_agent.py`)**:
+1. **Two Logically Independent Systems**:
+   - **Marketing Decision Agent (`agent/decision_agent.py`)**: Uses a 5-node LangGraph workflow (`retrieve_brief` -> `retrieve_performance` -> `inspect_creatives` -> `analyze_and_optimize` -> `synthesize_plan`) with Python deterministic arithmetic for metrics/budget caps and Gemini (`google-genai`) for qualitative reasoning, creative analysis, and vision inspection.
+   - **Independent Evaluation Agent (`evaluation/evaluator.py`)**: Independently queries the raw SQLite and CSV sources (never trusting the decision agent's claims) to audit budget reconciliation, scope eligibility, spend caps, secondary metric limits, `source_id` traceability, and metric accuracy.
+2. **Strict Cutoff (`as_of`) & Constraint Enforcement**:
    - **Tool A (`tools/brief_retrieval.py`)**: Retrieves client briefs, objectives, budget limits, eligible/ineligible scopes, and active `ad_limits` as of `as_of`.
    - **Tool B (`tools/performance_retrieval.py`)**: Aggregates deliveries, qualifying outcomes, secondary metrics, and completed A/B tests strictly respecting `as_of` and `settles_on` cutoffs.
-   - **Tool C (`tools/creative_inspection.py`)**: Inspects ad copy, CTAs, video segment engagement, and local image creatives (via Gemini Vision when `GEMINI_API_KEY` is configured).
-   - **Tool D (`tools/decision_comparison.py`)**: Filters ineligible/peer/cap-zero/failing options and ranks candidates by `cost_per_outcome`, `net_value`, or `max_confirmed_outcomes`.
+   - **Tool C (`tools/creative_inspection.py`)**: Inspects ad copy, CTAs, video segment peak CTA engagement, and local image creatives (via Gemini Vision when `GEMINI_API_KEY` is configured).
+   - **Tool D (`tools/decision_comparison.py`)**: Filters ineligible, peer, cap-zero, pending, and failing options and ranks candidates by `cost_per_outcome`, `net_value`, or `max_confirmed_outcomes`.
    - **Tool E (`optimization/budget_optimizer.py`)**: Deterministically allocates budgets within request, scope, and ad caps while preserving unsupported budget as `unallocated_budget_usd`.
-2. **Independent Evaluation Agent (`evaluation/evaluator.py`)**:
-   - Audits every generated plan in `output.csv` directly against the raw SQLite and CSV sources, verifying budget reconciliation, scope eligibility, spend caps, secondary metric compliance, evidence `source_id` traceability, and metric accuracy.
+3. **Interactive Corporate Dashboard (`app.py`)**:
+   - Power BI-style dynamic slicers, KPI cards, Plotly charts, and an **AI Commercial & Pricing Advisor** chatbot for pricing, sales, P&L, and discount analysis.
 
 ## Setup & Reproduction
 

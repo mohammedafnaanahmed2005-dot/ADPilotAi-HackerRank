@@ -135,3 +135,41 @@ Compress-Archive -Path .\code\* -DestinationPath .\code.zip
 3. Review the files, then ask **“Upload my prepared files and ask me before final submission.”** Check the file list and any warnings before confirming. After final submission, complete the AI interview before its deadline.
 
 You can also upload directly on the challenge page. See [Step 3 · Submit your work](https://help.hackerrank.com/articles/3728112689-hackerrank-orchestrate?lang=en#step-3-submit-your-work) for both options.
+
+
+---
+
+## AdPilot AI – Setup Instructions & Approach Overview
+
+### Setup Instructions
+
+From the repository root (`hackerrank-orchestrate-december26`):
+
+```powershell
+# 1. Install Python dependencies
+pip install -r code/requirements.txt
+
+# 2. (Optional) Configure Gemini API key for live LLM reasoning & vision
+Copy-Item code/.env.example code/.env
+# Edit code/.env and set GEMINI_API_KEY=<your_key>
+
+# 3. Run the 500-request decision agent & independent evaluation pipeline
+python code/main.py
+
+# 4. Run the independent evaluator standalone
+python code/evaluation/main.py
+
+# 5. Run automated tests
+pytest code/tests/test_adpilot.py -v
+
+# 6. Launch the Streamlit corporate analytics dashboard
+streamlit run code/app.py
+```
+
+### Approach Overview
+
+- **Two Independent Systems**:
+  1. **Marketing Decision Agent (`code/agent/decision_agent.py`)**: A 5-step LangGraph pipeline (`Tool A` Brief Retrieval, `Tool B` Performance Retrieval, `Tool C` Creative & Vision Inspection, `Tool D` Decision & A/B Comparison, `Tool E` Deterministic Budget Optimizer) combining exact Python arithmetic with Gemini (`google-genai`) reasoning.
+  2. **Independent Evaluation Agent (`code/evaluation/evaluator.py`)**: Independently verifies `output.csv` directly against the raw SQLite and CSV sources for budget reconciliation, scope eligibility, spend caps, secondary limit compliance, `source_id` traceability, and metric accuracy.
+- **Cutoff & Constraint Safety**: All deliveries, outcome reports, secondary metrics, `ad_limits`, and A/B tests are filtered by `as_of` and `settles_on`; pending or failing options are never funded, and remaining budget is preserved in `unallocated_budget_usd`.
+- **Dashboard & Commercial Advisor (`code/app.py`)**: Corporate light-theme Streamlit UI with Power BI-style slicers, interactive Plotly charts, and an AI Commercial & Pricing Advisor chatbot for pricing, sales, P&L, and discount analysis.
